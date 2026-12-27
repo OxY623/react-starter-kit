@@ -1,9 +1,15 @@
+// ============================================================
+// src/modules/public/login/LoginPage.jsx — страница входа
+// Форма логина + отображение ошибок через snackbar
+// ============================================================
+
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import styled from 'styled-components';
 
-// API
-import { APP_TOKEN } from '../../../api/Constants';
+// Hooks
+import useAuth from '../../../hooks/useAuth';
+
 // Components
 import LoginForm from './components/LoginForm';
 import WelcomeMessage from './components/WelcomeMessage';
@@ -19,6 +25,8 @@ const Container = styled.section`
 
 const LoginPage = () => {
   const navigate = useNavigate();
+  const { login } = useAuth();
+
   const [state, setState] = useState({
     form: {
       username: '',
@@ -29,31 +37,47 @@ const LoginPage = () => {
     snackbarMessage: '',
   });
 
-  // Controlled inputs keep form values in React state and make validation easy.
-  const onHandleChangeForm = event => {
+  // Controlled inputs — обновляют состояние при вводе
+  const onHandleChangeForm = (event) => {
     const { name, value } = event.target;
-    setState(current => ({
+    setState((current) => ({
       ...current,
       form: { ...current.form, [name]: value },
     }));
   };
 
-  const onHandleSubmitForm = async event => {
+  // Отправка формы — вызывает реальный API
+  const onHandleSubmitForm = async (event) => {
     event.preventDefault();
-    if (Object.values(state.form).some(item => item === '')) {
-      setState(current => ({
+
+    // Валидация: оба поля должны быть заполнены
+    if (Object.values(state.form).some((item) => item === '')) {
+      setState((current) => ({
         ...current,
         isSnackbarOpen: true,
-        snackbarMessage: 'Please enter both username and password.',
+        snackbarMessage: 'Введите логин и пароль.',
       }));
       return;
     }
-    setState(current => ({ ...current, isLoading: true }));
-    APP_TOKEN.set({ token: 'demo', refreshToken: 'demo' });
-    navigate('/auth');
+
+    setState((current) => ({ ...current, isLoading: true }));
+
+    try {
+      // Вызываем реальный API-запрос
+      await login(state.form);
+    } catch (error) {
+      // Показываем ошибку
+      setState((current) => ({
+        ...current,
+        isLoading: false,
+        isSnackbarOpen: true,
+        snackbarMessage: error.response?.data?.message || 'Неверный логин или пароль',
+      }));
+    }
   };
 
   const { form, isLoading, isSnackbarOpen, snackbarMessage } = state;
+
   return (
     <Container>
       <WelcomeMessage />

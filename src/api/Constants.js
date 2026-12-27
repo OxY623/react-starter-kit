@@ -6,8 +6,17 @@ const VERSION = process.env.VERSION ? process.env.VERSION : 'stag';
 
 const KEY = `${ENV}-${PLATFORM}-${VERSION}`;
 // console.log('>>>>', KEY);
+
+if (!Config[KEY]) {
+  throw new Error(`Не найдена конфигурация для ключа: ${KEY}`);
+}
+
+
 export const API_URL = Config[KEY].API_URL;
 export const AUTH_URL = Config[KEY].AUTH_URL;
+// Префикс для всех API-запросов (например, "/api")
+export const API_CONSUMER = Config[KEY].API_CONSUMER || '';
+
 
 // Helpers
 export const APP_TOKEN = {

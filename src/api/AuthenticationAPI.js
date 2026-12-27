@@ -1,57 +1,29 @@
-import axios from 'axios';
-import * as c from './Constants';
+// ============================================================
+// src/api/AuthenticationAPI.js — методы авторизации
+// Логин, валидация, refresh токена
+// ============================================================
 
-const PARAMS = ({ methodType = 'GET' }) => ({
-  method: methodType,
-  headers: {
-    'Content-Type': 'application/json',
-  },
-});
+import api from './client';
 
 export default {
-  onLogin: async ({ cancelToken, ...payload }) => {
-    const URL = `${c.API_CONSUMER}/colleague/auth/login`;
-    try {
-      const { data } = await axios(
-        URL,
-        Object.assign({}, PARAMS({ methodType: 'POST' }), {
-          cancelToken,
-          data: payload,
-        }),
-      );
-      return data;
-    } catch (error) {
-      throw error;
-    }
+  // Вход пользователя по логину/паролю
+  // Возвращает: { accessToken, refreshToken }
+  onLogin: async (payload) => {
+    const { data } = await api.post('/auth/login', payload);
+    return data;
   },
-  onValidate: async ({ cancelToken, accessToken }) => {
-    const URL = `${c.API_CONSUMER}/something`;
-    try {
-      const { data } = await axios(URL, {
-        method: 'GET',
-        headers: {
-          access_token: accessToken,
-        },
-        cancelToken,
-      });
-      return data;
-    } catch (error) {
-      throw error;
-    }
+
+  // Валидация токена (проверка что токен действителен)
+  // Возвращает: данные пользователя
+  onValidate: async () => {
+    const { data } = await api.get('/auth/validate');
+    return data;
   },
-  onRefresh: async ({ cancelToken, ...payload }) => {
-    const URL = `${c.API_CONSUMER}/something`;
-    try {
-      const { data } = await axios(
-        URL,
-        Object.assign({}, PARAMS({ methodType: 'POST' }), {
-          cancelToken,
-          data: payload,
-        }),
-      );
-      return data;
-    } catch (error) {
-      throw error;
-    }
+
+  // Обновление токена по refresh_token
+  // Возвращает: { accessToken, refreshToken }
+  onRefresh: async (refreshToken) => {
+    const { data } = await api.post('/auth/refresh', { refreshToken });
+    return data;
   },
 };
