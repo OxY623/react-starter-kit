@@ -49,7 +49,7 @@ const LoginPage = () => {
       return;
     }
     setState(current => ({ ...current, isLoading: true }));
-    APP_TOKEN.set({ token: 'demo', refreshToken: '' });
+    APP_TOKEN.set({ token: 'demo', refreshToken: 'demo' });
     navigate('/auth');
   };
 

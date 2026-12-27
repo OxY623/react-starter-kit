@@ -1,9 +1,31 @@
 {
+  // Editor
   "editor.tabSize": 2,
   "editor.rulers": [100],
-  "editor.formatOnSave": false,
-  "eslint.autoFixOnSave": true,
+  "editor.formatOnSave": true,
+  "editor.defaultFormatter": "esbenp.prettier-vscode",
+  "editor.codeActionsOnSave": {
+    "source.fixAll.eslint": "explicit",
+    "source.organizeImports": "explicit"
+  },
   "editor.showFoldingControls": "always",
   "editor.folding": true,
-  "editor.foldingStrategy": "indentation", 
+  "editor.foldingStrategy": "indentation",
+  // Files
+  "files.trimTrailingWhitespace": true,
+  "files.insertFinalNewline": true,
+  "files.autoSave": "onFocusChange",
+
+  // Search
+  "search.exclude": {
+    "**/node_modules": true,
+    "**/dist": true,
+    "**/build": true
+  },
+
+  // Files exclude
+  "files.exclude": {
+    "**/.git": true,
+    "**/.DS_Store": true
+  }
 }
