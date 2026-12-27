@@ -1,20 +1,12 @@
-/* eslint-disable no-underscore-dangle */
-import { createStore, compose, applyMiddleware } from 'redux';
-import thunk from 'redux-thunk';
+import { configureStore } from '@reduxjs/toolkit';
 
 import rootReducer from '../reducers';
 
-const middlewares = [
-  applyMiddleware(thunk),
-  ...(process.env.NODE_ENV !== 'production' && window.__REDUX_DEVTOOLS_EXTENSION__
-    ? [window.__REDUX_DEVTOOLS_EXTENSION__()]
-    : []),
-];
-
-const enhancer = compose(...middlewares);
-
-const store = initialState => {
-  return createStore(rootReducer, initialState, enhancer);
-};
+// configureStore adds Redux Toolkit defaults, thunk support, and DevTools integration.
+const store = (initialState) =>
+  configureStore({
+    reducer: rootReducer,
+    preloadedState: initialState,
+  });
 
 export default store;

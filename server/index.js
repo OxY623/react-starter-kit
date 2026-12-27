@@ -1,15 +1,15 @@
-/* eslint-disable no-console */
-const express = require('express');
-const path = require('path');
-const http = require('http');
+import express from 'express';
+import path from 'node:path';
+import http from 'node:http';
+import { fileURLToPath } from 'node:url';
+import routes from './routes/index.js';
 
+// In modern Node projects, ES modules make imports easier to understand.
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const app = express();
 
 // Point static path to dist
 app.use('/', express.static(path.join(__dirname, '..', 'dist')));
-app.use('/dist', express.static(path.join(__dirname, '..', 'dist')));
-
-const routes = require('./routes');
 
 app.use('/', routes);
 

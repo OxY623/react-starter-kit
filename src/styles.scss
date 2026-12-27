@@ -1,8 +1,97 @@
 @import url('https://fonts.googleapis.com/css?family=Roboto');
 
-// include bootstrap
-@import "~bootstrap/scss/bootstrap";
+// Bootstrap 5 provides a small responsive layout foundation.
+@import "bootstrap/scss/bootstrap";
 
 // my custom stylesheets
 @import "styles/modules/reset.scss";
 @import "styles/modules/base.scss";
+
+.page-loader {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100vh;
+}
+
+.spinner {
+  width: 40px;
+  height: 40px;
+  border: 4px solid #d7e0e3;
+  border-top-color: #607d8b;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.welcome-heading {
+  color: #fff;
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.welcome-logo {
+  width: 250px;
+  object-fit: cover;
+  margin-bottom: 20px;
+}
+
+.login-form {
+  width: min(450px, calc(100vw - 32px));
+  padding: 22px;
+  border-radius: 6px;
+  background: #fff;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+
+  input {
+    height: 42px;
+    border: 1px solid #bcc8cb;
+    border-radius: 4px;
+    padding: 8px 12px;
+  }
+}
+
+.login-button {
+  height: 42px;
+  margin-top: 12px;
+  border: 1px solid #607d8b;
+  border-radius: 4px;
+  background: #607d8b;
+  color: #fff;
+  cursor: pointer;
+
+  &:disabled {
+    cursor: not-allowed;
+    opacity: 0.55;
+  }
+}
+
+.snackbar {
+  position: fixed;
+  bottom: 24px;
+  left: 24px;
+  padding: 12px 16px;
+  border-radius: 4px;
+  background: #263238;
+  color: #fff;
+}
+
+.auth-layout {
+  min-height: 100vh;
+  background: #f5f7f8;
+}
+
+.auth-content {
+  padding: 24px;
+}
+
+.not-found {
+  margin-top: 85px;
+}

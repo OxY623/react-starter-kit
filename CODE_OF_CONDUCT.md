@@ -1,76 +1,74 @@
-# Contributor Covenant Code of Conduct
+# Кодекс поведения участников
 
-## Our Pledge
+## Наше обязательство
 
-In the interest of fostering an open and welcoming environment, we as
-contributors and maintainers pledge to making participation in our project and
-our community a harassment-free experience for everyone, regardless of age, body
-size, disability, ethnicity, sex characteristics, gender identity and expression,
-level of experience, education, socio-economic status, nationality, personal
-appearance, race, religion, or sexual identity and orientation.
+В интересах создания открытой и дружелюбной среды участники проекта и его
+сопровождающие обязуются делать участие в проекте и сообществе свободным от
+домогательств для всех людей независимо от возраста, телосложения,
+инвалидности, этнической принадлежности, пола, половых признаков,
+гендерной идентичности и выражения, опыта, образования, социально-экономического
+положения, гражданства, внешности, расы, религиозных убеждений или
+сексуальной идентичности и ориентации.
 
-## Our Standards
+## Наши стандарты
 
-Examples of behavior that contributes to creating a positive environment
-include:
+Примеры поведения, создающего положительную атмосферу:
 
-* Using welcoming and inclusive language
-* Being respectful of differing viewpoints and experiences
-* Gracefully accepting constructive criticism
-* Focusing on what is best for the community
-* Showing empathy towards other community members
+- использование приветливого и инклюзивного языка;
+- уважение к различным точкам зрения и жизненному опыту;
+- корректное принятие конструктивной критики;
+- внимание к тому, что лучше для сообщества;
+- проявление эмпатии к другим участникам сообщества.
 
-Examples of unacceptable behavior by participants include:
+Примеры неприемлемого поведения:
 
-* The use of sexualized language or imagery and unwelcome sexual attention or
- advances
-* Trolling, insulting/derogatory comments, and personal or political attacks
-* Public or private harassment
-* Publishing others' private information, such as a physical or electronic
- address, without explicit permission
-* Other conduct which could reasonably be considered inappropriate in a
- professional setting
+- использование сексуализированного языка или изображений, нежелательное
+  сексуальное внимание;
+- троллинг, оскорбительные или унизительные комментарии, личные или
+  политические атаки;
+- публичные или частные домогательства;
+- публикация личной информации других людей, например физического или
+  электронного адреса, без явного разрешения;
+- любое другое поведение, которое профессиональная среда может счесть
+  неуместным.
 
-## Our Responsibilities
+## Обязанности сопровождающих
 
-Project maintainers are responsible for clarifying the standards of acceptable
-behavior and are expected to take appropriate and fair corrective action in
-response to any instances of unacceptable behavior.
+Сопровождающие проекта обязаны объяснять и поддерживать принятые стандарты
+достойного поведения, а также принимать справедливые меры в ответ на любое
+нарушение кодекса.
 
-Project maintainers have the right and responsibility to remove, edit, or
-reject comments, commits, code, wiki edits, issues, and other contributions
-that are not aligned to this Code of Conduct, or to ban temporarily or
-permanently any contributor for other behaviors that they deem inappropriate,
-threatening, offensive, or harmful.
+Сопровождающие вправе удалять, редактировать или отклонять комментарии,
+коммиты, изменения вики, issues и иные предложения, которые не соответствуют
+этому кодексу, а также временно или навсегда блокировать участников за другие
+поведения, признанные неуместными, угрожающими, оскорбительными или вредными.
 
-## Scope
+## Область применения
 
-This Code of Conduct applies both within project spaces and in public spaces
-when an individual is representing the project or its community. Examples of
-representing a project or community include using an official project e-mail
-address, posting via an official social media account, or acting as an appointed
-representative at an online or offline event. Representation of a project may be
-further defined and clarified by project maintainers.
+Кодекс применяется как в пространствах проекта, так и в публичных местах,
+когда человек представляет проект или его сообщество. Примеры представления
+проекта: использование официального адреса электронной почты проекта,
+публикация в официальном аккаунте проекта или действие как назначенный
+представитель на мероприятии. Сопровождающие могут дополнительно уточнить
+правила представления проекта.
 
-## Enforcement
+## Контроль соблюдения
 
-Instances of abusive, harassing, or otherwise unacceptable behavior may be
-reported by contacting the project team at adeelimranr@gmail.com. All
-complaints will be reviewed and investigated and will result in a response that
-is deemed necessary and appropriate to the circumstances. The project team is
-obligated to maintain confidentiality with regard to the reporter of an incident.
-Further details of specific enforcement policies may be posted separately.
+Сообщения о оскорбительном, домогательном или ином неприемлемом поведении
+можно отправлять проектной команде по адресу adeelimranr@gmail.com. Все жалобы
+будут рассмотрены и проверены. Команда примет ответные меры, которые сочтет
+необходимыми и подходящими обстоятельствам. Команда обязана сохранять
+конфиденциальность сведений о заявителе.
 
-Project maintainers who do not follow or enforce the Code of Conduct in good
-faith may face temporary or permanent repercussions as determined by other
-members of the project's leadership.
+Сопровождающие, которые не соблюдают или не обеспечивают соблюдение кодекса,
+могут временно или навсегда потерять свои полномочия по решению руководства
+проекта.
 
-## Attribution
+## Атрибуция
 
-This Code of Conduct is adapted from the [Contributor Covenant][homepage], version 1.4,
-available at https://www.contributor-covenant.org/version/1/4/code-of-conduct.html
+Этот кодекс адаптирован на основе [Contributor Covenant][homepage], версия 1.4:
+https://www.contributor-covenant.org/version/1/4/code-of-conduct.html
 
 [homepage]: https://www.contributor-covenant.org
 
-For answers to common questions about this code of conduct, see
-https://www.contributor-covenant.org/faq
+Ответы на распространенные вопросы: https://www.contributor-covenant.org/faq

@@ -1,39 +1,96 @@
-# Documentation
+# React Starter Kit
 
-Webapp Was Built In:
+Современный шаблон React-приложения с русскоязычным описанием.
 
- * ReactJS
- * Redux
- * Webpack 4 
- * Babel 7
- * React Material UI
- * Bootstrap 4 
- * SCSS, CSS Support
- * HMR
- * Code Splitting with <b>React.lazy</b> & <b>React.Suspense</b>
- * Code Formatter (Prettier)
- * Eslint configured extended with Airbnb style guide & support for prettier
- * Jest & Enzyme Configured
- * Automatically lint & format code, when committing it. [Husky/Lint-Staged]
+Проект собран на следующих технологиях:
 
+- React 19 — библиотека для создания интерфейса.
+- React Router 7 — маршрутизация страниц в одностраничном приложении.
+- Redux Toolkit — управление общим состоянием приложения.
+- Vite 7 — быстрый запуск разработки и сборка production-версии.
+- Vitest и Testing Library — модульное тестирование компонентов.
+- Sass и Bootstrap 5 — стили и адаптивная сетка.
 
-### Tutorials
+## Требования
 
-Things I did while setting up the boiler plate for this code base, I wrote it all down in a series of articles
+- Node.js 22.12 или новее.
+- npm 10 или новее.
 
-* <del>https://medium.freecodecamp.org/how-to-conquer-webpack-4-and-build-a-sweet-react-app-236d721e6745</del>
-* https://medium.freecodecamp.org/how-to-combine-webpack-4-and-babel-7-to-create-a-fantastic-react-app-845797e036ff
-* https://medium.freecodecamp.org/these-tools-will-help-you-write-clean-code-da4b5401f68e
-* https://medium.freecodecamp.org/how-to-set-up-jest-enzyme-like-a-boss-8455a2bc6d56
+## Установка
 
-
-### Deploying a Node Instance On Linux Server Using PM2
-
- How to start on PM2 [This is specific if you serve your files on a linux server where a NodeJS application is deployed as a server serving the .js files
-
+```bash
+npm install
 ```
- npm i
- node_modules/.bin/webpack --config webpack.prod.config.js --colors --progress
- node server
- PORT=8082 pm2 start server --name "app-name-to-deploy"
+
+## Команды для разработки
+
+```bash
+# Запустить локальный сервер с обновлением при изменениях кода.
+npm run dev
+
+# Запустить тесты один раз.
+npm test
+
+# Запустить тесты в режиме наблюдения.
+npm run test:watch
+
+# Собрать production-версию в папку dist.
+npm run build
+
+# Предварительно проверить собранную production-версию.
+npm run preview
+
+# Запустить Express-сервер для готовой сборки.
+npm run serve
 ```
+
+По умолчанию приложение доступно по адресу `http://localhost:5173`.
+
+Express-сервер использует переменную `PORT`. По умолчанию он запускается на порту `3000`.
+
+## Структура проекта
+
+- `src/` — исходный код интерфейса.
+- `src/modules/` — страницы и переиспользуемые компоненты.
+- `src/store/` — настройка Redux-хранилища.
+- `src/reducers/` — Redux-редьюсеры.
+- `src/styles.scss` — общие стили приложения.
+- `server/` — Express-сервер для production-сборки.
+- `vite.config.js` — конфигурация Vite и тестового окружения.
+
+## Разработка
+
+Компоненты и страницы находятся в папке `src/modules/`. Большинство компонентов используют
+функциональный синтаксис и хуки React. Для передачи состояния используются Redux Provider и
+Redux-хранилище, настроенное в `src/store/index.js`.
+
+Маршруты описаны в `src/Routes.jsx`. При переходе на неизвестный адрес отображается страница
+404.
+
+Тесты располагаются рядом с тестируемым компонентом и имеют расширение `.test.jsx`.
+Доступные примеры тестов находятся в папке `src/modules/`.
+
+## Production-сборка
+
+Сначала создайте production-сборку:
+
+```bash
+npm run build
+```
+
+Затем запустите Express-сервер:
+
+```bash
+npm run serve
+```
+
+Для запуска через PM2 можно использовать следующие команды:
+
+```bash
+npm install
+npm run build
+PORT=8082 pm2 start server/index.js --name react-starter-kit
+```
+
+Убедитесь, что PM2 запускает приложение через установленную Node.js-модель
+`ESM`, как указано в поле `"type": "module"` файла `package.json`.
